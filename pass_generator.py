@@ -1,0 +1,39 @@
+import random
+import string
+
+print("=================================")
+print("     Password Generator")
+print("=================================")
+
+# Ask user for password length
+length = int(input("Enter password length: "))
+
+# Character sets
+uppercase = string.ascii_uppercase
+lowercase = string.ascii_lowercase
+numbers = string.digits
+special = string.punctuation
+
+# Combine all characters
+all_characters = uppercase + lowercase + numbers + special
+
+# Ensure at least one character from each category
+password = [
+    random.choice(uppercase),
+    random.choice(lowercase),
+    random.choice(numbers),
+    random.choice(special)
+]
+
+# Fill the remaining length
+for i in range(length - 4):
+    password.append(random.choice(all_characters))
+
+# Shuffle the password
+random.shuffle(password)
+
+# Convert list to string
+password = "".join(password)
+
+print("\nGenerated Strong Password:")
+print(password)
